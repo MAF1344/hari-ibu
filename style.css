@@ -350,3 +350,12 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+.pair {
+  overflow: hidden;
+}
