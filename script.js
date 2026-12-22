@@ -82,7 +82,6 @@ function buildPairs() {
                 class="pair-img"
                 src="${imgPath}"
                 alt=""
-                loading="lazy"
                 data-file="${item.foto}"
                 width="360"
                 height="480"
@@ -278,13 +277,6 @@ function initImages() {
 
   const check = () => {
     loaded++;
-    if (loaded >= total) {
-      setTimeout(() => {
-        if (window.ScrollTrigger) {
-          ScrollTrigger.refresh();
-        }
-      }, 100);
-    }
   };
 
   if (total === 0) {

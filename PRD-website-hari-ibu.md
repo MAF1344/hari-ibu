@@ -64,7 +64,7 @@ Simpan sebagai array di `script.js` atau langsung di HTML. Urutan tidak boleh di
 - Pemilik hanya menaruh file `1.jpg` sampai `10.jpg` di `assets/foto/`, tanpa mengubah kode.
 - Jika file belum ada atau gagal dimuat, tampilkan kotak placeholder bertuliskan nama file yang diharapkan.
 - Foto tegak maupun mendatar harus tetap rapi.
-- Gunakan `loading="lazy"` dan panggil `ScrollTrigger.refresh()` setelah gambar dimuat.
+<!-- - Gunakan `loading="lazy"` dan panggil `ScrollTrigger.refresh()` setelah gambar dimuat. -->
 
 ## 9. README
 Jelaskan cara menaruh foto (nama harus huruf kecil `.jpg`; mengganti ekstensi saja tidak mengubah format HEIC/PNG), saran ukuran di bawah 500 KB per foto, cara membuka di HP, dan cara hosting di Netlify atau GitHub Pages.
