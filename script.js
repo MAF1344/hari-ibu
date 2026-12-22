@@ -4,7 +4,7 @@ const KONTEN = [
   {
     foto: '1.jpg',
     kalimat: 'Seperti gravitasi, kasih Ibu tak terlihat, tapi selalu menjagaku tetap berpijak.',
-    keterangan: 'Gravitasi',
+    keterangan: '*',
   },
   {
     foto: '2.jpg',
@@ -14,7 +14,7 @@ const KONTEN = [
   {
     foto: '3.jpg',
     kalimat: 'Ibu itu seperti matahari: aku tumbuh karena hangatnya.',
-    keterangan: 'Matahari',
+    keterangan: '*',
   },
   {
     foto: '4.jpg',
@@ -24,7 +24,7 @@ const KONTEN = [
   {
     foto: '5.jpg',
     kalimat: 'Ibu seperti atmosfer: sering tak kusadari, padahal ia yang melindungiku.',
-    keterangan: 'Atmosfer',
+    keterangan: '*',
   },
   {
     foto: '6.jpg',
@@ -34,7 +34,7 @@ const KONTEN = [
   {
     foto: '7.jpg',
     kalimat: 'Seperti akar, Ibu bekerja dalam diam agar aku bisa tumbuh tinggi.',
-    keterangan: 'Akar',
+    keterangan: '*',
   },
   {
     foto: '8.jpg',
@@ -44,7 +44,7 @@ const KONTEN = [
   {
     foto: '9.jpg',
     kalimat: 'Seperti Bintang Utara, Ibu selalu menjadi penunjuk arahku untuk pulang.',
-    keterangan: 'Bintang Utara',
+    keterangan: '*',
   },
   {
     foto: '10.jpg',
