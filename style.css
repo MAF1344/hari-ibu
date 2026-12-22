@@ -1,0 +1,356 @@
+:root {
+  --cream: #fdfaf5;
+  --cream-soft: #f5efe4;
+  --pink: #f4c2c2;
+  --pink-soft: #fbe7e7;
+  --terracotta: #d4a373;
+  --terracotta-dark: #b9845f;
+  --text: #4a372e;
+  --text-soft: #7a6355;
+  --max-width: 1000px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.hero-title,
+.hero-sub {
+  font-family: 'Damion', cursive;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Indikator progres scroll di bagian atas */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(212, 163, 115, 0.25);
+  transform: scalex(0);
+  transform-origin: left;
+  z-index: 1000;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: var(--terracotta);
+  width: 0%;
+}
+
+/* Latar hati dan kelopak bunga melayang */
+.floating-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.floating-item {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translatey(0) rotate(0deg);
+  }
+  100% {
+    transform: translatey(-120vh) rotate(360deg);
+  }
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  z-index: 10;
+  background: var(--cream-soft);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  color: var(--terracotta-dark);
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.hero-sub {
+  font-size: clamp(1.1rem, 4vw, 1.75rem);
+  color: var(--text-soft);
+  margin-top: 0.5rem;
+  max-width: 32rem;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translatex(-50%);
+  font-size: clamp(0.9rem, 3vw, 1.2rem);
+  color: var(--text-soft);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+@keyframes scroll-bounce {
+  0%,
+  100% {
+    transform: translatex(-50%) translatey(0);
+  }
+  50% {
+    transform: translatex(-50%) translatey(12px);
+  }
+}
+
+/* 10 bagian pasangan */
+.pairs {
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.pair {
+  min-height: 100svh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.pair-inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.pair.odd .pair-inner {
+  flex-direction: row;
+}
+
+.pair.even .pair-inner {
+  flex-direction: row-reverse;
+}
+
+.pair-photo,
+.pair-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pair-photo {
+  position: relative;
+}
+
+.polaroid {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  padding: 14px 14px 46px 14px;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+}
+
+.pair.odd .polaroid {
+  transform: rotate(-2deg);
+}
+
+.pair.even .polaroid {
+  transform: rotate(2deg);
+}
+
+.pair-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.placeholder-box {
+  width: 100%;
+  height: 100%;
+  background: var(--pink-soft);
+  border: 2px dashed var(--pink);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  color: var(--text-soft);
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.pair-text h3 {
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  color: var(--terracotta-dark);
+  margin-bottom: 0.5rem;
+}
+
+.pair-text p {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  color: var(--text);
+  margin: 0 0 0.5rem;
+}
+
+.pair-text .caption {
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* Latar berubah halus antar bagian */
+.pair:nth-child(odd) {
+  background: var(--cream);
+}
+
+.pair:nth-child(even) {
+  background: var(--pink-soft);
+}
+
+/* Penutup */
+.closing {
+  min-height: 100svh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--cream-soft);
+  z-index: 10;
+}
+
+.closing h2 {
+  font-size: clamp(2rem, 8vw, 3rem);
+  color: var(--terracotta-dark);
+  margin-bottom: 1.5rem;
+}
+
+#restart-btn {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  padding: 0.9rem 1.8rem;
+  background: var(--terracotta-dark);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 8px 20px rgba(185, 132, 95, 0.35);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+#restart-btn:hover {
+  background: var(--terracotta);
+}
+
+#restart-btn:active {
+  transform: scale(0.96);
+}
+
+/* Responsive: foto dan teks selalu berdampingan, termasuk HP */
+@media (max-width: 768px) {
+  .pair-inner {
+    gap: 1rem;
+    padding: 0 0.5rem;
+  }
+
+  .polaroid {
+    max-width: 180px;
+    padding: 10px 10px 34px 10px;
+  }
+
+  .pair-text h3 {
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+  }
+
+  .pair-text p,
+  .pair-text .caption {
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+  }
+
+  .closing h2 {
+    font-size: clamp(1.5rem, 8vw, 2.25rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .polaroid {
+    max-width: 150px;
+  }
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll {
+    animation: none;
+  }
+
+  .floating-item {
+    animation: none;
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
